@@ -12,7 +12,7 @@ The project focuses on performance, accessibility, multilingual support, theme c
 
 ## 🚀 Live Demo
 
-🌐 [Live Application](https://dent-flow-ae.web.app/en)
+🌐 [**View Live Demo**](https://dent-flow-ae.web.app/)
 
 ---
 
