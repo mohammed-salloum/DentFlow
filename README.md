@@ -1,11 +1,12 @@
 # 🦷 DentFlow | Smart Dental Clinic Management System
 
-💼 **Personal Project | March 2026**
+💼 **Technical Hiring Task | March 2026**
 
-DentFlow is a fully responsive, bilingual dental clinic management system built with React & TypeScript.  
-It simulates a real-world clinic workflow with state-driven patient lifecycle management and advanced UI customization features.
+DentFlow is a fully responsive, bilingual dental clinic management system developed as part of a technical hiring task.
 
-Designed with performance, accessibility, multilingual support, theme control, and SEO optimization.
+Built with React and TypeScript, it simulates a real-world dental clinic workflow through state-driven patient lifecycle management and advanced UI customization features.
+
+The project focuses on performance, accessibility, multilingual support, theme customization, and SEO optimization.
 
 ---
 
@@ -23,33 +24,34 @@ Designed with performance, accessibility, multilingual support, theme control, a
 - 🔤 Dynamic font family & font size control
 - 📱 Fully responsive (Mobile / Tablet / Desktop / Landscape)
 - 🔎 SEO optimized with Open Graph & Twitter meta tags
-- 🚀 Production-ready deployment (Firebase Hosting)
+- 🚀 Production deployment using Firebase Hosting
 
 ---
 
 ## 🔧 Tech Stack & Key Skills
 
-- ⚛️ React (Functional Components + Hooks)  
-- 🔒 TypeScript  
-- 🔄 React Router  
-- 📝 react-hook-form + Yup  
-- 🌐 i18next (multilingual + RTL)  
-- 🎨 Bootstrap 5 + Custom CSS Theme  
-- 🖋 Google Fonts (Inter / Cairo)  
-- 📅 react-datepicker  
-- 📞 libphonenumber-js  
-- 💾 localStorage  
-- 🔗 React Context API (Language, Theme, Font Management)  
-- 🚀 **CI/CD & Deployment** – Automated deployment to Firebase Hosting using GitHub Actions  
-- 🧩 State Management & Component Communication  
-- 📱 Responsive Design (Mobile, Tablet, Desktop)  
-- 🔎 SEO Optimization & Social Media Metadata  
+- ⚛️ React (Functional Components + Hooks)
+- 🔒 TypeScript
+- 🔄 React Router
+- 📝 react-hook-form + Yup
+- 🌐 i18next (multilingual + RTL)
+- 🎨 Bootstrap 5 + Custom CSS Theme
+- 🖋 Google Fonts (Inter / Cairo)
+- 📅 react-datepicker
+- 📞 libphonenumber-js
+- 💾 localStorage
+- 🔗 React Context API (Language, Theme, Font Management)
+- 🚀 **CI/CD & Deployment** – Automated deployment to Firebase Hosting using GitHub Actions
+- 🧩 State Management & Component Communication
+- 📱 Responsive Design (Mobile, Tablet, Desktop)
+- 🔎 SEO Optimization & Social Media Metadata
 
 ---
 
 ## 🌟 Features
 
 ### 🏥 Patient & Booking Management
+
 - Add patients with advanced validation
 - Status-based workflow (Incoming → Waiting → In Treatment → Done)
 - Dynamic actions based on patient state
@@ -57,23 +59,27 @@ Designed with performance, accessibility, multilingual support, theme control, a
 - Confirmation modals for destructive actions
 
 ### 🌍 Bilingual & RTL System
+
 - Arabic / English toggle with automatic direction switching
-- Translated labels, placeholders, validation errors
+- Translated labels, placeholders, and validation errors
 - Dedicated font per language
 
 ### 🎨 Theme & Accessibility
+
 - Light / Dark mode
 - Adjustable global font size
 - Switchable font family
 - Accessible UI with clean contrast
 
 ### 📅 Advanced Booking Form
+
 - Name validation (2–4 words)
 - Syria-based phone validation
 - Blood type & booking type selection
 - Future dates only
 
 ### 📱 Responsive Design
+
 - Optimized for all screen sizes & landscape
 - Bootstrap grid + custom layout logic
 - Status color indicators
@@ -94,24 +100,24 @@ Designed with performance, accessibility, multilingual support, theme control, a
 
 ## 📸 Screenshots
 
-| 🦷 Dent Flow |
-|-------------|
-| ![Dent Flow](screenshots/dark/dent-flow.png) |
+| 🦷 DentFlow |
+|:---:|
+| ![DentFlow](screenshots/dark/dent-flow.png) |
 
 | ➕ Booking Form |
-|-------------|
+|:---:|
 | ![Booking Form](screenshots/dark/booking-form.png) |
 
 | 🏠 Dashboard |
-|-------------|
+|:---:|
 | ![Dashboard](screenshots/dark/dash-board.png) |
 
 | 📝 Patient Card |
-|-------------|
+|:---:|
 | ![Patient Card](screenshots/dark/patient-card.png) |
 
 | ⚙️ Settings Panel |
-|-------------|
+|:---:|
 | ![Settings](screenshots/dark/settings-modal.png) |
 
 ---
@@ -120,8 +126,10 @@ Designed with performance, accessibility, multilingual support, theme control, a
 
 ```bash
 # Clone repository
-git clone https://github.com/mohammed-salloum/dentflow.git
-cd dentflow
+git clone https://github.com/mohammed-salloum/DentFlow.git
+
+# Navigate to the project directory
+cd DentFlow
 
 # Install dependencies
 npm install
@@ -140,16 +148,16 @@ npm run preview
 
 ## 📂 Repository
 
-Full source code and project files are available here:  
+Full source code and project files are available here:
 
-👉 [DentFlow — GitHub Repository](https://github.com/mohammed-salloum/DentFlow.git)
+👉 [DentFlow — GitHub Repository](https://github.com/mohammed-salloum/DentFlow)
 
 ---
 
 ## 👨‍💻 Author
 
 **Mohammed Salloum**  
-Front-End React Developer  
+Frontend Developer
 
-📧 Email: mohammed.e.salloum@gmail.com  
-🔗 LinkedIn: https://linkedin.com/in/mohammed-salloum-dev
+📧 Email: [mohammed.e.salloum@gmail.com](mailto:mohammed.e.salloum@gmail.com)  
+🔗 LinkedIn: [Mohammed Salloum](https://linkedin.com/in/mohammed-salloum-dev)
