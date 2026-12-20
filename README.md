@@ -175,4 +175,4 @@ I'm continuously developing my technical skills and looking forward to contribut
 
 ## 📄 License
 
-This is a personal project. All rights reserved.
+This project was developed as part of a technical hiring task. All rights reserved.
