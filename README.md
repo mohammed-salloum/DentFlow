@@ -154,10 +154,25 @@ Full source code and project files are available here:
 
 ---
 
-## 👨‍💻 Author
+## 👨‍💻 About Me
 
-**Mohammed Salloum**  
-Frontend Developer
+I'm **Mohammed Salloum**, a Frontend Developer interested in building modern, responsive, and accessible web applications.
 
-📧 Email: [mohammed.e.salloum@gmail.com](mailto:mohammed.e.salloum@gmail.com)  
-🔗 LinkedIn: [Mohammed Salloum](https://linkedin.com/in/mohammed-salloum-dev)
+My primary technologies include React, TypeScript, and JavaScript. I enjoy developing interactive user interfaces, implementing multilingual experiences, integrating APIs, and improving application usability.
+
+I'm continuously developing my technical skills and looking forward to contributing to a professional development team.
+
+---
+
+## 📬 Contact
+
+- **Portfolio:** [mohammedsalloum.web.app](https://mohammedsalloum.web.app/)
+- **GitHub:** [mohammed-salloum](https://github.com/mohammed-salloum)
+- **LinkedIn:** [mohammed-salloum-dev](https://www.linkedin.com/in/mohammed-salloum-dev/)
+- **Email:** [mohammed.e.salloum@gmail.com](mailto:mohammed.e.salloum@gmail.com)
+
+---
+
+## 📄 License
+
+This is a personal project. All rights reserved.
