@@ -2,7 +2,7 @@ import React, { useContext, useEffect } from "react";
 import ThemeSwitcher from "../../ui/ThemeSwitcher/ThemeSwitcher";
 import FontSwitcher from "../../ui/FontSwitcher/FontSwitcher";
 import { useTranslation } from "react-i18next";
-import { FontContext } from "../../../context/FontContext";
+import { FontContext } from "../../../context/FontContextValue";
 import { FiSettings } from "react-icons/fi";
 import { IoClose } from "react-icons/io5";
 import "./Settings.css";

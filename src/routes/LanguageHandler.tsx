@@ -1,7 +1,7 @@
 import { useEffect, useContext } from "react";
 import { useParams, Outlet, Navigate } from "react-router-dom";
-import { LanguageContext } from "../context/LanguageContext";
-import { FontContext } from "../context/FontContext";
+import { LanguageContext } from "../context/LanguageContextValue";
+import { FontContext } from "../context/FontContextValue";
 
 /**
  * Supported languages for the app

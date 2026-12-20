@@ -1,3 +1,4 @@
+
 import React, { useState, useRef, useEffect } from "react";
 import type { Patient } from "../../../types/patient";
 import Settings from "../../modals/Settings/Settings";
@@ -31,16 +32,15 @@ type ActiveModal = "settings" | "language" | "notifications" | "user" | null;
 // Props for PatientsToolbar component
 // ---------------------------------------------
 interface PatientsToolbarProps {
-  patients: Patient[];                                // Array of all patients
-  selectedStatus: "all" | Patient["status"];          // Current status filter
-  onStatusChange: (status: "all" | Patient["status"]) => void; // Callback to change status filter
-  search: string;                                     // Current search input
-  onSearchChange: (value: string) => void;           // Callback to update search input
+  patients: Patient[];
+  selectedStatus: "all" | Patient["status"];
+  onStatusChange: (status: "all" | Patient["status"]) => void;
+  search: string;
+  onSearchChange: (value: string) => void;
 }
 
 // ---------------------------------------------
 // PatientsToolbar Component
-// Toolbar for patient board with search, filters, language & settings dropdowns
 // ---------------------------------------------
 const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
   patients,
@@ -53,25 +53,52 @@ const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
   const navigate = useNavigate();
   const { lang: currentLang } = useParams();
 
-  // Active modal/dropdown state
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
 
-  // Refs for detecting clicks outside dropdowns
   const userDropdownRef = useRef<HTMLDivElement | null>(null);
   const langDropdownRef = useRef<HTMLDivElement | null>(null);
 
-  // Refresh animation state
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   // ---------------------------------------------
-  // Status metadata: icon, label, and color class for toolbar stats
+  // Status metadata
   // ---------------------------------------------
-  const statuses = [
-    { key: "all", label: t("patientsToolbar.status.all"), icon: FaUsers, colorClass: "status-all" },
-    { key: "incoming", label: t("patientsToolbar.status.incoming"), icon: FaHourglassHalf, colorClass: "status-incoming" },
-    { key: "waiting", label: t("patientsToolbar.status.waiting"), icon: FaChair, colorClass: "status-waiting" },
-    { key: "in-treatment", label: t("patientsToolbar.status.inTreatment"), icon: FaStethoscope, colorClass: "status-inTreatment" },
-    { key: "done", label: t("patientsToolbar.status.done"), icon: FaCheck, colorClass: "status-done" },
+  const statuses: {
+    key: "all" | Patient["status"];
+    label: string;
+    icon: typeof FaUsers;
+    colorClass: string;
+  }[] = [
+    {
+      key: "all",
+      label: t("patientsToolbar.status.all"),
+      icon: FaUsers,
+      colorClass: "status-all",
+    },
+    {
+      key: "incoming",
+      label: t("patientsToolbar.status.incoming"),
+      icon: FaHourglassHalf,
+      colorClass: "status-incoming",
+    },
+    {
+      key: "waiting",
+      label: t("patientsToolbar.status.waiting"),
+      icon: FaChair,
+      colorClass: "status-waiting",
+    },
+    {
+      key: "in-treatment",
+      label: t("patientsToolbar.status.inTreatment"),
+      icon: FaStethoscope,
+      colorClass: "status-inTreatment",
+    },
+    {
+      key: "done",
+      label: t("patientsToolbar.status.done"),
+      icon: FaCheck,
+      colorClass: "status-done",
+    },
   ];
 
   // ---------------------------------------------
@@ -84,6 +111,7 @@ const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
         !search ||
         p.name.toLowerCase().includes(search.toLowerCase()) ||
         p.phone.includes(search);
+
       return matchesStatus && matchesSearch;
     }).length;
 
@@ -94,14 +122,23 @@ const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
   // ---------------------------------------------
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (userDropdownRef.current && !userDropdownRef.current.contains(event.target as Node)) {
+      if (
+        userDropdownRef.current &&
+        !userDropdownRef.current.contains(event.target as Node)
+      ) {
         setActiveModal((prev) => (prev === "user" ? null : prev));
       }
-      if (langDropdownRef.current && !langDropdownRef.current.contains(event.target as Node)) {
+
+      if (
+        langDropdownRef.current &&
+        !langDropdownRef.current.contains(event.target as Node)
+      ) {
         setActiveModal((prev) => (prev === "language" ? null : prev));
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
+
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
@@ -110,8 +147,9 @@ const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
   // ---------------------------------------------
   const switchLanguage = (newLang: "ar" | "en") => {
     if (newLang === currentLang) return;
+
     navigate(`/${newLang}`);
-    setActiveModal(null); // Close language dropdown
+    setActiveModal(null);
   };
 
   return (
@@ -121,6 +159,7 @@ const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
         <div className="search-wrapper">
           <div className="search-container">
             <FaSearch className="search-icon" />
+
             <input
               type="text"
               placeholder={t("patientsToolbar.searchPlaceholder")}
@@ -128,10 +167,11 @@ const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
               onChange={(e) => onSearchChange(e.target.value)}
               className="toolbar-input"
             />
+
             {search && (
               <FaTimes
                 className="clear-search"
-                onClick={() => onSearchChange("")} // Clear search input
+                onClick={() => onSearchChange("")}
               />
             )}
           </div>
@@ -142,7 +182,7 @@ const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
             title={t("patientsToolbar.clearFilters")}
             onClick={() => {
               setIsRefreshing(true);
-              setTimeout(() => setIsRefreshing(false), 1000); // Animate refresh
+              setTimeout(() => setIsRefreshing(false), 1000);
               onSearchChange("");
               onStatusChange("all");
             }}
@@ -168,30 +208,42 @@ const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
           </div>
 
           {/* User dropdown */}
-          <div className="icon-tooltip toolbar-icon" title={t("patientsToolbar.account")}>
+          <div
+            className="icon-tooltip toolbar-icon"
+            title={t("patientsToolbar.account")}
+          >
             <FaUserCircle
               size={24}
               onClick={() =>
                 setActiveModal(activeModal === "user" ? null : "user")
               }
             />
+
             {activeModal === "user" && (
               <div className="user-dropdown" ref={userDropdownRef}>
                 <button>
-                  <FaUserCircle className="dropdown-icon" /> {t("patientsToolbar.user.profile")}
+                  <FaUserCircle className="dropdown-icon" />{" "}
+                  {t("patientsToolbar.user.profile")}
                 </button>
+
                 <button>
-                  <FaCog className="dropdown-icon" /> {t("patientsToolbar.user.settings")}
+                  <FaCog className="dropdown-icon" />{" "}
+                  {t("patientsToolbar.user.settings")}
                 </button>
+
                 <button>
-                  <FaSignOutAlt className="dropdown-icon" /> {t("patientsToolbar.user.logout")}
+                  <FaSignOutAlt className="dropdown-icon" />{" "}
+                  {t("patientsToolbar.user.logout")}
                 </button>
               </div>
             )}
           </div>
 
           {/* Language dropdown */}
-          <div className="icon-tooltip toolbar-icon" title={t("patientsToolbar.language")}>
+          <div
+            className="icon-tooltip toolbar-icon"
+            title={t("patientsToolbar.language")}
+          >
             <button
               className="lang-btn"
               onClick={() =>
@@ -199,21 +251,41 @@ const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
               }
             >
               <FaGlobe size={24} color="currentColor" />
-              <span className="lang-short">{i18n.language.toUpperCase()}</span>
-              {activeModal === "language" ? <FaChevronUp size={12} /> : <FaChevronDown size={12} />}
+
+              <span className="lang-short">
+                {i18n.language.toUpperCase()}
+              </span>
+
+              {activeModal === "language" ? (
+                <FaChevronUp size={12} />
+              ) : (
+                <FaChevronDown size={12} />
+              )}
             </button>
 
             {activeModal === "language" && (
-              <div className="user-dropdown lang-dropdown" ref={langDropdownRef}>
+              <div
+                className="user-dropdown lang-dropdown"
+                ref={langDropdownRef}
+              >
                 {i18n.language !== "ar" && (
                   <button onClick={() => switchLanguage("ar")}>
-                    <ReactCountryFlag countryCode="AE" svg className="flag-icon" />{" "}
+                    <ReactCountryFlag
+                      countryCode="AE"
+                      svg
+                      className="flag-icon"
+                    />{" "}
                     {t("patientsToolbar.lang.ar")}
                   </button>
                 )}
+
                 {i18n.language !== "en" && (
                   <button onClick={() => switchLanguage("en")}>
-                    <ReactCountryFlag countryCode="GB" svg className="flag-icon" />{" "}
+                    <ReactCountryFlag
+                      countryCode="GB"
+                      svg
+                      className="flag-icon"
+                    />{" "}
                     {t("patientsToolbar.lang.en")}
                   </button>
                 )}
@@ -233,7 +305,9 @@ const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
               })}
             </span>
           ) : (
-            <span className="no-results">{t("patientsToolbar.noResults")}</span>
+            <span className="no-results">
+              {t("patientsToolbar.noResults")}
+            </span>
           ))}
       </div>
 
@@ -241,16 +315,21 @@ const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
       <div className="stats-container">
         {statuses.map((status) => {
           const Icon = status.icon;
+
           return (
             <div
               key={status.key}
-              className={`stat-card ${selectedStatus === status.key ? "active" : ""}`}
-              onClick={() => onStatusChange(status.key as any)}
+              className={`stat-card ${
+                selectedStatus === status.key ? "active" : ""
+              }`}
+              onClick={() => onStatusChange(status.key)}
             >
               <span className={`stat-badge ${status.colorClass}`}>
                 {countByStatus(status.key)}
               </span>
+
               <Icon size={28} className="stat-icon" />
+
               <p>{status.label}</p>
             </div>
           );
@@ -258,7 +337,9 @@ const PatientsToolbar: React.FC<PatientsToolbarProps> = ({
       </div>
 
       {/* Settings modal */}
-      {activeModal === "settings" && <Settings onClose={() => setActiveModal(null)} />}
+      {activeModal === "settings" && (
+        <Settings onClose={() => setActiveModal(null)} />
+      )}
     </div>
   );
 };

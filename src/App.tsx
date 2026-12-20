@@ -1,5 +1,5 @@
 import { useEffect, useContext } from "react";
-import { LanguageContext } from "./context/LanguageContext";
+import { LanguageContext } from "./context/LanguageContextValue";
 import AppRouter from "./routes/AppRouter";
 
 /* -----------------------------

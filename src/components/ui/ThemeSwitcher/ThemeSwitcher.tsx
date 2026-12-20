@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import type { FC, ComponentType } from "react";
-import { ThemeContext } from "../../../context/ThemeContext";
-import type { ThemeName } from "../../../context/ThemeContext";
+import { ThemeContext } from "../../../context/ThemeContextValue";
+import type { ThemeName } from "../../../context/ThemeContextValue";
 
 import { FaSun, FaMoon } from "react-icons/fa";
 import { useTranslation } from "react-i18next";

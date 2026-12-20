@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import type { FC } from "react";
-import { FontContext } from "../../../context/FontContext";
+import { FontContext } from "../../../context/FontContextValue";
 import { MdTextIncrease, MdTextDecrease, MdRestartAlt } from "react-icons/md";
 import { useTranslation } from "react-i18next";
 import "./FontSwitcher.css";

@@ -1,9 +1,15 @@
-import React, { useEffect, useState } from "react";
+
+import { useEffect, useState } from "react";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import type { FieldError, UseFormRegister } from "react-hook-form";
+import type {
+  FieldValues,
+  FieldPath,
+  UseFormRegister,
+  FieldError,
+} from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import "./FormField.css";
 
@@ -12,24 +18,24 @@ interface Option {
   value: string;
 }
 
-interface FormFieldProps {
-  label: string; // Field label text
-  name: string; // Unique field name
-  placeholder?: string; // Placeholder text
-  register?: UseFormRegister<any>; // react-hook-form registration
-  error?: FieldError | undefined; // Field error object
-  successMessage?: string; // Message to show on successful input
-  type?: "text" | "email" | "phone" | "select" | "date"; // Input type
-  required?: boolean; // Marks field as required
-  options?: Option[]; // Options for select input
-  value?: string | null; // Controlled input value
-  onChange?: (value: string) => void; // Callback for value changes
-  onBlur?: () => void; // Callback for blur events
-  isRTL?: boolean; // Right-to-left layout flag
-  touched?: boolean; // Indicates if field has been interacted with
+interface FormFieldProps<TFieldValues extends FieldValues = FieldValues> {
+  label: string;
+  name: FieldPath<TFieldValues>;
+  placeholder?: string;
+  register?: UseFormRegister<TFieldValues>;
+  error?: FieldError;
+  successMessage?: string;
+  type?: "text" | "email" | "phone" | "select" | "date";
+  required?: boolean;
+  options?: Option[];
+  value?: string | null;
+  onChange?: (value: string) => void;
+  onBlur?: () => void;
+  isRTL?: boolean;
+  touched?: boolean;
 }
 
-const FormField: React.FC<FormFieldProps> = ({
+const FormField = <TFieldValues extends FieldValues = FieldValues>({
   label,
   placeholder,
   register,
@@ -44,29 +50,45 @@ const FormField: React.FC<FormFieldProps> = ({
   onBlur,
   isRTL = false,
   touched = false,
-}) => {
+}: FormFieldProps<TFieldValues>) => {
   const { t } = useTranslation();
-  const showError = Boolean(error && touched); // Only show error if touched
-  const isBloodType = name === "bloodType"; // Special handling for blood type select
 
-  const [showSuccess, setShowSuccess] = useState<boolean>(false);
+  const showError = Boolean(error && touched);
+  const isBloodType = name === "bloodType";
 
-  // Show success message temporarily when input is valid and touched
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  const isValidAndTouched =
+    !showError && touched && Boolean(value?.toString().trim());
+
+  // Show success message temporarily when input is valid and touched.
   useEffect(() => {
-    if (!showError && touched && value?.toString().trim() !== "") {
-      setShowSuccess(true);
-      const timer = setTimeout(() => setShowSuccess(false), 4000); // Hide after 4 seconds
-      return () => clearTimeout(timer);
-    } else {
-      setShowSuccess(false);
-    }
-  }, [value, touched, showError]);
+    const showTimer = setTimeout(() => {
+      setShowSuccess(isValidAndTouched);
+    }, 0);
 
-  // Compose dynamic className for input based on error, success, and RTL/LTR
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+
+    if (isValidAndTouched) {
+      hideTimer = setTimeout(() => {
+        setShowSuccess(false);
+      }, 4000);
+    }
+
+    return () => {
+      clearTimeout(showTimer);
+
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+      }
+    };
+  }, [value, touched, showError, isValidAndTouched]);
+
+  // Compose dynamic className for input based on error, success, and RTL/LTR.
   const inputClass = `
     form-input
     ${showError ? "error-border" : ""}
-    ${showSuccess ? "success-border" : ""}
+    ${showSuccess && isValidAndTouched ? "success-border" : ""}
     ${isRTL ? "rtl-input" : "ltr-input"}
   `;
 
@@ -85,14 +107,14 @@ const FormField: React.FC<FormFieldProps> = ({
             onBlur={onBlur}
             inputProps={{
               name,
-              dir: isRTL ? "rtl" : "ltr", // Adjust input direction based on language
+              dir: isRTL ? "rtl" : "ltr",
               autoComplete: "off",
             }}
             placeholder={placeholder}
             containerClass="phone-container"
             inputClass={inputClass}
             buttonClass="flag-dropdown"
-            specialLabel="" // Remove default country label
+            specialLabel=""
           />
         ) : type === "select" && options ? (
           /* ===== Select Input ===== */
@@ -101,7 +123,7 @@ const FormField: React.FC<FormFieldProps> = ({
             onChange={(e) => onChange && onChange(e.target.value)}
             onBlur={onBlur}
             className={inputClass}
-            dir={isRTL ? "rtl" : "ltr"} // Adjust select direction
+            dir={isRTL ? "rtl" : "ltr"}
           >
             {/* Placeholder option */}
             <option value="" disabled>
@@ -113,7 +135,7 @@ const FormField: React.FC<FormFieldProps> = ({
               <option
                 key={opt.value}
                 value={opt.value}
-                dir={isBloodType ? "ltr" : undefined} // Blood type values always LTR
+                dir={isBloodType ? "ltr" : undefined}
               >
                 {opt.label}
               </option>
@@ -137,18 +159,21 @@ const FormField: React.FC<FormFieldProps> = ({
         ) : (
           /* ===== Default Input (text, email, etc.) ===== */
           <input
-            {...(register ? register(name) : {})} // Integrate with react-hook-form if provided
+            {...(register ? register(name) : {})}
             type={type}
             placeholder={placeholder}
             className={inputClass}
-            dir={isRTL ? "rtl" : "ltr"} // Adjust input direction
+            dir={isRTL ? "rtl" : "ltr"}
           />
         )}
 
         {/* ===== Error / Success Messages ===== */}
         <div className="field-message">
-          {showError && <div className="error">{t(error?.message || "")}</div>}
-          {showSuccess && successMessage && (
+          {showError && (
+            <div className="error">{t(error?.message || "")}</div>
+          )}
+
+          {showSuccess && isValidAndTouched && successMessage && (
             <div className="success">{t(successMessage)}</div>
           )}
         </div>
